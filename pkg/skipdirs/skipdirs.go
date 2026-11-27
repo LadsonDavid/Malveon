@@ -16,6 +16,19 @@
 // external test against a real Next.js project).
 package skipdirs
 
+import (
+	"os"
+	"path/filepath"
+)
+
+// NestedRepo reports whether dir holds its own Git repository (a .git folder, or the
+// .git file of a linked worktree or submodule). Such a folder is not part of the
+// project being read, as for Git itself: callers skip it, except for their own root.
+func NestedRepo(dir string) bool {
+	_, err := os.Stat(filepath.Join(dir, ".git"))
+	return err == nil
+}
+
 // Names is the shared skip set. Framework build-output and language
 // dependency/cache directories are grouped by the ecosystem that
 // produces them, even though a project only ever has one.

@@ -29,7 +29,7 @@ func walkFiles(root string, stopOnError bool) ([]fileEntry, error) {
 			return nil
 		}
 		if d.IsDir() {
-			if path != root && skipdirs.Names[d.Name()] {
+			if path != root && (skipdirs.Names[d.Name()] || skipdirs.NestedRepo(path)) {
 				return filepath.SkipDir
 			}
 			return nil

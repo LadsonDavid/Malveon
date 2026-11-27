@@ -469,7 +469,7 @@ func Detect(root string) ([]string, error) {
 			return err
 		}
 		if d.IsDir() {
-			if path != root && (skipdirs.Names[d.Name()] || aiToolDirs[d.Name()] || notPlanDirs[strings.ToLower(d.Name())]) {
+			if path != root && (skipdirs.Names[d.Name()] || skipdirs.NestedRepo(path) || aiToolDirs[d.Name()] || notPlanDirs[strings.ToLower(d.Name())]) {
 				return filepath.SkipDir
 			}
 			return nil
@@ -516,7 +516,7 @@ func DetectByContent(root string) ([]string, error) {
 			return err
 		}
 		if d.IsDir() {
-			if path != root && (skipdirs.Names[d.Name()] || aiToolDirs[d.Name()] || notPlanDirs[strings.ToLower(d.Name())]) {
+			if path != root && (skipdirs.Names[d.Name()] || skipdirs.NestedRepo(path) || aiToolDirs[d.Name()] || notPlanDirs[strings.ToLower(d.Name())]) {
 				return filepath.SkipDir
 			}
 			return nil
