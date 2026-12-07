@@ -1,6 +1,6 @@
 {
   "name": "malveon",
-  "version": "0.6.1",
+  "version": "0.6.2",
   "description": "Checks whether your AI agent's work matches what you asked for, by reading the real code.",
   "author": { "name": "Malveon" },
   "homepage": "https://github.com/LadsonDavid/Malveon",

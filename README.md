@@ -4,7 +4,7 @@
 
 An AI coding agent reports back confidently. An import it says works points at a file that is not there. A call it says it wired goes to a route nothing serves. A test that used to run is quietly switched off. It added a database table you never asked for. malveon reads the real code, never the agent's word, and answers with the file and line that prove it. If it cannot prove something, it says so instead of guessing.
 
-v0.6.1 checks the code your AI just changed for broken imports, type errors and weakened tests, free on your computer, and shows only what it can back with a file and line. Add your own API key with `malveon key` and an optional AI reviewer also checks the change against your request and your written rules. Local use is free and unlimited; there is no paid plan yet.
+v0.6.2 checks the code your AI just changed for broken imports, type errors and weakened tests, free on your computer, and shows only what it can back with a file and line. Add your own API key with `malveon key` and an optional AI reviewer also checks the change against your request and your written rules. Local use is free and unlimited; there is no paid plan yet.
 
 ## Try it in 30 seconds
 
@@ -91,7 +91,7 @@ Or `npm install -g malveon`, or the VS Code / Cursor / Antigravity extension (se
 
 ## Plugins for Claude Code, Codex and Cursor
 
-A plugin adds Malveon's tools (`malveon_check`, `malveon_scan` and the rest) to your agent and a skill that tells it to run Malveon before it says a task is done. It needs Node.js; it runs `npx malveon@0.6.1 mcp`, which downloads the signed program on first use.
+A plugin adds Malveon's tools (`malveon_check`, `malveon_scan` and the rest) to your agent and a skill that tells it to run Malveon before it says a task is done. It needs Node.js; it runs `npx malveon@0.6.2 mcp`, which downloads the signed program on first use.
 
 ```
 /plugin marketplace add LadsonDavid/Malveon        # Claude Code
@@ -101,7 +101,7 @@ codex plugin marketplace add LadsonDavid/Malveon   # Codex
 codex plugin add malveon@malveon
 ```
 
-If you already installed the plugin, refresh its marketplace and update the plugin, then open a new session. Plugin bundle v0.6.1 runs Malveon CLI v0.6.1.
+If you already installed the plugin, refresh its marketplace and update the plugin, then open a new session. Plugin bundle v0.6.2 runs Malveon CLI v0.6.2.
 
 For a standalone CLI install, run `malveon on` to set up prompt capture and automatic checking.
 
