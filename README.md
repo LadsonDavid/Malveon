@@ -18,7 +18,7 @@ In your project's folder:
 npx malveon
 ```
 
-It checks what changed: your uncommitted edits, or your last commit if there are none. It looks for imports that point nowhere, type errors, tests that were removed or switched off, and code left unfinished. It doesn't change your files.
+It checks what changed: your uncommitted edits, or your last commit if there are none. It looks for imports that point nowhere, type errors, and tests that were removed or switched off. `malveon --all` also lists code left unfinished (TODOs, stubs, leftover debug logs). It doesn't change your files.
 
 Just had an AI work on the project?
 
