@@ -83,7 +83,7 @@ malveon update    get the latest version
 
 Run `malveon key` and paste your own API key. After each task, the reviewer compares the change with your request and your written rules (`AGENTS.md`, `CLAUDE.md`, `.malveon/policies.json`). It shows at most three findings, and each one must quote the changed lines.
 
-It works with Anthropic (Claude), Google Gemini and OpenAI. Get a Gemini key at Google AI Studio. OpenAI is built in as experimental and hasn't been tested against the live service.
+It works with Anthropic (Claude), Google Gemini and OpenAI. Get a Gemini key at Google AI Studio.
 
 You pay your provider directly. Malveon charges nothing. Without a key, the basic checks still run, and the check for changes you didn't ask for is off.
 
