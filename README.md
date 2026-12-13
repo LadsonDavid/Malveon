@@ -2,9 +2,13 @@
 
 **Your AI says "done." malveon checks the code and tells you what is really there.**
 
-AI coding tools sound sure of themselves. An import points at a file that doesn't exist. A test was quietly deleted. A call goes to a route nothing serves. malveon reads the code your AI just changed and shows each problem with the file and line that prove it. If it can't prove something, it says so instead of guessing.
+![malveon finds an import of a file that doesn't exist and an extra delete-teams route nobody asked for, in Antigravity](docs/demo.gif)
 
-Free on your computer, with no limit and no account. This is v0.6.2.
+AI coding tools sound sure of themselves. An import points at a file that doesn't exist. A test was quietly deleted. malveon reads the code your AI just changed and shows each problem with the file and line that prove it. If it can't prove something, it says so instead of guessing.
+
+Free on your computer, with no limit and no account.
+
+**What is open source:** the code reader (the code map, plan reading and plan-items check, Apache-2.0, in [`pkg/`](pkg)). The downloadable program also contains closed code and is free to use under [BETA-LICENSE.txt](BETA-LICENSE.txt).
 
 ## Try it
 
@@ -28,7 +32,7 @@ Want the whole project, not just the latest change? Run `malveon --legacy`.
 
 ## What you see
 
-Real output from v0.6.2 on a small orders app. The AI was asked to add a CSV export button. It also imported a file that doesn't exist and deleted a test.
+Real output on a small orders app. The AI was asked to add a CSV export button. It also imported a file that doesn't exist and deleted a test.
 
 ```
 Check needs attention
@@ -79,19 +83,11 @@ malveon update    get the latest version
 
 Run `malveon key` and paste your own API key. After each task, the reviewer compares the change with your request and your written rules (`AGENTS.md`, `CLAUDE.md`, `.malveon/policies.json`). It shows at most three findings, and each one must quote the changed lines.
 
-It works with Anthropic (Claude Sonnet 5.5) and Google Gemini (Gemini 4 Hydrogen). Get a Gemini key at Google AI Studio. OpenAI (gpt-6.2-sol) is built in as experimental and hasn't been tested against the live service.
+It works with Anthropic (Claude), Google Gemini and OpenAI. Get a Gemini key at Google AI Studio. OpenAI is built in as experimental and hasn't been tested against the live service.
 
 You pay your provider directly. Malveon charges nothing. Without a key, the basic checks still run, and the check for changes you didn't ask for is off.
 
-## Check against a plan
-
-Write a checklist of what the AI should build. A plain `PLAN.md` with `- [ ]` lines works. Then run:
-
-```bash
-malveon --plan PLAN.md
-```
-
-Each line comes back built and connected, broken, missing, half done, or skipped when there is nothing in the code to look up. More: [the plan file](docs/REFERENCE.md#the-plan-file).
+Want to check a checklist of what the AI should build? Run `malveon --plan PLAN.md`. See [the plan file](docs/REFERENCE.md#the-plan-file).
 
 ## Install
 
