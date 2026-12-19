@@ -120,10 +120,14 @@ fi
 echo "Installed to $dest"
 if ! command -v malveon >/dev/null 2>&1; then
   echo "$INSTALL_DIR isn't on your PATH yet — add it, or run malveon directly: $dest"
+fi
+
+# One question: turn on automatic checks? Only where a person can answer it. `curl | sh` has no
+# keyboard on stdin, so read the terminal itself; build servers and plain scripts get nothing.
+# Nothing changes in an agent's settings before the yes, and malveon works either way.
+if [ -z "$CI" ] && ( : </dev/tty ) 2>/dev/null; then
+  # An older release has no `welcome`: fall back to the plain hint instead of showing its error.
+  "$dest" welcome </dev/tty 2>/dev/null || echo "Next: open your project's folder and run 'malveon' (it needs no setup)."
 else
   echo "Next: open your project's folder and run 'malveon' (it needs no setup)."
 fi
-
-echo ""
-echo "Want a custom check rule for your stack, or found something broken? Run 'malveon register' —"
-echo "opens a real GitHub Discussion, no email or signup required."

@@ -6,7 +6,7 @@
 
 AI coding tools sound sure of themselves. An import points at a file that doesn't exist. A test was quietly deleted. malveon reads the code your AI just changed and shows each problem with the file and line that prove it. If it can't prove something, it says so instead of guessing.
 
-Free on your computer, with no limit and no account.
+Unlimited basic checks on your computer, with no account required.
 
 **What is open source:** the code reader (the code map, plan reading and plan-items check, Apache-2.0, in [`pkg/`](pkg)). The downloadable program also contains closed code and is free to use under [BETA-LICENSE.txt](BETA-LICENSE.txt).
 
@@ -36,7 +36,7 @@ Real output on a small orders app. The AI was asked to add a CSV export button. 
 
 ```
 Check needs attention
-malveon checked 3 files. Code read only; your app was not run.
+malveon checked 3 files.
 Requested behavior: not verified by this code check.
 Tests were weakened: web/format.test.js:1
   TESTS REMOVED: 2 → 1 test in this file (1 fewer); the project has 1 fewer test than at the session start
@@ -72,8 +72,8 @@ malveon on        turn on automatic checks (asks once)
 malveon off       turn them off (--for 2h to pause)
 malveon status    what is on, and what malveon saw last
 malveon settle    mark a finding as looked at
-malveon key       add your AI reviewer key (optional)
-malveon account   your plan (free, unlimited)
+malveon key       add your own AI reviewer key (optional)
+malveon account   your plan and free AI check balance
 malveon update    get the latest version
 ```
 
@@ -81,11 +81,21 @@ malveon update    get the latest version
 
 ## The optional AI reviewer
 
-Run `malveon key` and paste your own API key. After each task, the reviewer compares the change with your request and your written rules (`AGENTS.md`, `CLAUDE.md`, `.malveon/policies.json`). It shows at most three findings, and each one must quote the changed lines.
+After a task that changes code, the reviewer compares the change with your requests in this session and your written rules (`AGENTS.md`, `CLAUDE.md`, `.malveon/policies.json`). It shows at most three findings, and each one must quote the changed lines.
+
+To save cost, it does not run after a task for documentation, comments, styling or formatting changes alone. It waits when the basic checks find an error in the change, and it batches small changes made within 3 minutes of its last review. Run `malveon` to review right away.
+
+**Free to try:** every computer gets 10 free built-in AI checks, with no signup and no key. They send your request and the lines your AI changed through Malveon's server, which keeps no copy (it records only counts and whether the check worked) and passes them to an AI provider that does the review. The installed Stop hook includes a one-time disclosure after the first successful built-in review. A large change is cut to fit, so a built-in check may read less than a check with your own key. Run `malveon status` to see how many are left. Nothing is used up when a check fails.
+
+**Your own key:** run `malveon key` and paste it. Your change then goes straight to your provider, never through Malveon's server, and nothing is counted.
 
 It works with Anthropic (Claude), Google Gemini and OpenAI. Get a Gemini key at Google AI Studio.
 
-You pay your provider directly. Malveon charges nothing. Without a key, the basic checks still run, and the check for changes you didn't ask for is off.
+The reviewer runs in a folder with Git or a project file (at the top or one folder down, so `backend/` beside `web/` works), or one where you ran `malveon on`. If it skips a folder or your key fails, Malveon tells you why.
+
+With your own key you pay your provider directly; Malveon charges nothing. With no key and no free checks left, the basic checks still run, and the check for changes you didn't ask for is off.
+
+**Offline or opted out:** `MALVEON_LOCAL_ONLY=1` stops every AI reviewer, your own key included, so nothing leaves your computer. `--no-telemetry`, `MALVEON_NO_TELEMETRY=1` or `DO_NOT_TRACK=1` turns off the built-in checks (they need a lasting, anonymous computer ID); your own key still works.
 
 Want to check a checklist of what the AI should build? Run `malveon --plan PLAN.md`. See [the plan file](docs/REFERENCE.md#the-plan-file).
 
@@ -104,6 +114,8 @@ irm https://get.malveon.com/install.ps1 | iex
 ```
 
 Or `npm install -g malveon`, or search "malveon" in the VS Code, Cursor or Antigravity extensions. Open a new terminal and type `malveon`. It is one file with nothing else to install. More ways, plus checksum and signature details: [Install](docs/REFERENCE.md#install).
+
+The first time you run Malveon at a terminal after installing (the Mac, Linux and Windows installers ask right away; npm, Homebrew and Scoop ask on your first `malveon`), it asks one question: press Enter to turn on automatic checks for the agents it finds. Nothing in your agent's settings changes before you say yes, and `n` skips it for good. It does not ask on a build server, inside an editor or an agent, or when checks are already on. In VS Code, Cursor and Antigravity the Malveon panel has a Turn On Automatic Checks button that does the same, after the same yes.
 
 ## Plugins for Claude Code, Codex and Cursor
 
@@ -129,7 +141,10 @@ malveon reads code. It doesn't click through your app, check a deployed site, or
 
 **Your code stays on your computer.** The basic checks never send it anywhere.
 
-If you add a key with `malveon key`, an AI reviewer runs after each task. It sends your request, your written rules, the lines your AI added or removed, and a short list of what the basic checks found. If you also allow your build or test commands to run, it sends whether each one passed or failed. All of that goes straight from your computer to the provider you chose, never through Malveon's servers. Your key stays in your operating system's keychain or in an environment variable you set. Remove the key to stop.
+An AI reviewer runs after each task unless you opted out or set `MALVEON_LOCAL_ONLY=1`. It sends your request, your written rules, the lines your AI added or removed, a short list of what the basic checks found, and short excerpts from files that directly depend on the changed code (the function around a changed line, and the parts of untouched files that use a changed file). Those excerpts are what lets it notice a feature that was added but never wired in. If you also allow your build or test commands to run, it sends whether each one passed or failed.
+
+- **With your own key** (`malveon key`) all of that goes straight from your computer to the provider you chose, never through Malveon's servers. Your key stays in your operating system's keychain or in an environment variable you set. Remove the key to stop.
+- **Without a key, the 10 free built-in checks** send it to Malveon's server, which forwards it to an AI provider and returns the answer. Malveon's server stores no code, prompts, changes or findings: it records a hashed computer ID, how many checks that computer has used, token counts, and whether each check worked. The AI provider that does the review keeps requests under its own terms, which Malveon does not control. The computer ID is derived from your operating system's machine ID and cannot be turned back into it. Set `MALVEON_LOCAL_ONLY=1` to stop all of this.
 
 malveon also sends a few anonymous usage counts: your OS and CPU type, malveon's version, which command ran, and numbers such as how many problems a check found. It never sends your code, file names, plan, prompts or commit messages. To turn it off, add `--no-telemetry` to any command, or set `MALVEON_NO_TELEMETRY=1` or `DO_NOT_TRACK=1`. Nothing is sent and no anonymous ID is created. The editor extension also follows your editor's own telemetry setting. The full list: [Usage tracking](docs/REFERENCE.md#usage-tracking).
 

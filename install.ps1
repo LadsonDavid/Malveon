@@ -58,13 +58,13 @@ if ($userPath -notlike "*$installDir*") {
 }
 
 Write-Host "Installed to $exePath"
-Write-Host "Next: open a new terminal in your project's folder and run 'malveon' (it needs no setup)."
 
-Write-Host ""
-Write-Host "Want a custom check rule for your stack, or found something broken? Run 'malveon register' -"
-Write-Host "opens a real GitHub Discussion, no email or signup required."
-
-# A per-user task checks every six hours even when the editor is closed.
-# Signed updates activate only when participating checks are idle.
-& $exePath updates enable
-if ($LASTEXITCODE -ne 0) { Write-Warning "Automatic updates could not be enabled. Run 'malveon updates enable' later." }
+# One question: turn on automatic checks? malveon asks only where a person can answer (a terminal,
+# not a build server) and changes nothing in an agent's settings before the yes.
+if ($env:CI -or $env:GITHUB_ACTIONS -or -not [Environment]::UserInteractive) {
+    Write-Host "Next: open a new terminal in your project's folder and run 'malveon' (it needs no setup)."
+} else {
+    # An older release has no `welcome`: hide its error and keep the plain hint below.
+    & $exePath welcome 2>$null
+    Write-Host "Next: open a new terminal in your project's folder and run 'malveon' (it needs no setup)."
+}
