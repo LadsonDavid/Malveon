@@ -2,24 +2,24 @@
 class Malveon < Formula
   desc "Checks whether an AI coding agent's claimed-done work actually matches your plan, by reading the real code"
   homepage "https://github.com/LadsonDavid/Malveon"
-  version "0.6.2"
+  version "0.7.0"
   license :cannot_represent # Malveon Beta License, see BETA-LICENSE.txt
 
   on_macos do
     on_arm do
-      url "https://github.com/LadsonDavid/Malveon/releases/download/v0.6.2/malveon-darwin-arm64"
-      sha256 "181c8aebbd08933281f78830455542b7d78f8d1141aceac647e346a815b10333"
+      url "https://github.com/LadsonDavid/Malveon/releases/download/v0.7.0/malveon-darwin-arm64"
+      sha256 "9c46f8a830ea1a1581dd4413361ff73f1910b2cff3b395173c193eb2dcd203ce"
     end
     on_intel do
-      url "https://github.com/LadsonDavid/Malveon/releases/download/v0.6.2/malveon-darwin-amd64"
-      sha256 "8a5870b808634d9e5adcc1cd8586724ceffcb237aff2dfa0b2b8722401f7d845"
+      url "https://github.com/LadsonDavid/Malveon/releases/download/v0.7.0/malveon-darwin-amd64"
+      sha256 "5227cbe190e84fbf8d43a8f5f7c9a0f40201bd594c341fb67e34dcc634d640a1"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/LadsonDavid/Malveon/releases/download/v0.6.2/malveon-linux-amd64"
-      sha256 "bd3b1f1c942a937775310eb90445d94eaa692ddd495fd403fad45f1cc567ff42"
+      url "https://github.com/LadsonDavid/Malveon/releases/download/v0.7.0/malveon-linux-amd64"
+      sha256 "ea6739807d465b49713307a6ae0ce61af94f220be378c38bc296c6ea77f5f7fe"
     end
   end
 
