@@ -10,6 +10,12 @@ Unlimited basic checks on your computer, with no account required.
 
 **What is open source:** the code reader (the code map, plan reading and plan-items check, Apache-2.0, in [`pkg/`](pkg)). The downloadable program also contains closed code and is free to use under [BETA-LICENSE.txt](BETA-LICENSE.txt).
 
+## Review AI-generated code before committing
+
+Use Malveon for a one-time review of uncommitted changes or automatic checks after a Claude Code, Cursor, Codex or Antigravity task. See the [Claude Code Stop hook setup](https://www.malveon.com/guides/claude-code) and [local review checklist](https://www.malveon.com/guides/how-to-check-ai-generated-code).
+
+For local checks only, set `MALVEON_LOCAL_ONLY=1` before running the CLI. Otherwise AI review can send your request and code changes to a provider. First-time installation needs network access.
+
 ## Try it
 
 In your project's folder:
