@@ -2,17 +2,21 @@
 
 **Your AI says "done." malveon checks the code and tells you what is really there.**
 
+Malveon helps you verify AI-generated code before you merge. Local checks flag broken imports, new type errors, and deleted tests. AI review compares the diff with your original request to flag changes outside it.
+
 ![malveon finds an import of a file that doesn't exist and an extra delete-teams route nobody asked for, in Antigravity](docs/demo.gif)
 
 AI coding tools sound sure of themselves. An import points at a file that doesn't exist. A test was quietly deleted. malveon reads the code your AI just changed and shows each problem with the file and line that prove it. If it can't prove something, it says so instead of guessing.
 
-Unlimited basic checks on your computer, with no account required.
+Unlimited basic checks on your computer, with no account required. Each computer gets 10 free built-in AI reviews, with 5 more after optional GitHub sign-in. See [pricing and review options](https://www.malveon.com/pricing).
 
 **What is open source:** the code reader (the code map, plan reading and plan-items check, Apache-2.0, in [`pkg/`](pkg)). The downloadable program also contains closed code and is free to use under [BETA-LICENSE.txt](BETA-LICENSE.txt).
 
 ## Review AI-generated code before committing
 
 Use Malveon for a one-time review of uncommitted changes or automatic checks after a Claude Code, Cursor, Codex or Antigravity task. See the [Claude Code Stop hook setup](https://www.malveon.com/guides/claude-code) and [local review checklist](https://www.malveon.com/guides/how-to-check-ai-generated-code).
+
+Watch the [62-second demo](https://www.malveon.com/#result) or see what Malveon caught and missed in the [benchmark across four open-source projects](https://www.malveon.com/benchmarks).
 
 For local checks only, set `MALVEON_LOCAL_ONLY=1` before running the CLI. Otherwise AI review can send your request and code changes to a provider. First-time installation needs network access.
 
@@ -95,7 +99,7 @@ To save cost, it does not run after a task for documentation, comments, styling 
 
 **Your own key:** run `malveon key` and paste it. Your change then goes straight to your provider, never through Malveon's server, and nothing is counted.
 
-It works with Anthropic (Claude), Google Gemini and OpenAI. Get a Gemini key at Google AI Studio.
+It works with Anthropic, Google Gemini, OpenAI and OpenRouter keys. Get a Gemini key at Google AI Studio.
 
 The reviewer runs in a folder with Git or a project file (at the top or one folder down, so `backend/` beside `web/` works), or one where you ran `malveon on`. If it skips a folder or your key fails, Malveon tells you why.
 
