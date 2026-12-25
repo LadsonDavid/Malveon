@@ -16,7 +16,7 @@ Unlimited basic checks on your computer, with no account required. Each computer
 
 Use Malveon for a one-time review of uncommitted changes or automatic checks after a Claude Code, Cursor, Codex or Antigravity task. See the [Claude Code Stop hook setup](https://www.malveon.com/guides/claude-code) and [local review checklist](https://www.malveon.com/guides/how-to-check-ai-generated-code).
 
-Watch the [62-second demo](https://www.malveon.com/#result) or see what Malveon caught and missed in the [benchmark across four open-source projects](https://www.malveon.com/benchmarks).
+Watch the [62-second demo](https://www.malveon.com/demo) or see what Malveon caught and missed in the [benchmark across four open-source projects](https://www.malveon.com/benchmarks).
 
 For local checks only, set `MALVEON_LOCAL_ONLY=1` before running the CLI. Otherwise AI review can send your request and code changes to a provider. First-time installation needs network access.
 
