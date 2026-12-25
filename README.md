@@ -81,11 +81,14 @@ malveon           check now (--plan FILE checks a plan, --since REF checks recen
 malveon on        turn on automatic checks (asks once)
 malveon off       turn them off (--for 2h to pause)
 malveon status    what is on, and what malveon saw last
+malveon ui        open findings, history and settings in your browser
 malveon settle    mark a finding as looked at
 malveon key       add your own AI reviewer key (optional)
 malveon account   your plan and free AI check balance
 malveon update    get the latest version
 ```
+
+`malveon ui` opens a page on your own computer (127.0.0.1 only, a new token each launch) with your run history, fix prompts you can copy, and AI key setup. Press Ctrl+C to stop it.
 
 `malveon help languages` shows which languages and frameworks it reads.
 
