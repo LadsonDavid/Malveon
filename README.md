@@ -2,7 +2,7 @@
 
 **Your AI says "done." malveon checks the code and tells you what is really there.**
 
-Malveon helps you verify AI-generated code before you merge. Local checks flag broken imports, new type errors, and deleted tests. AI review compares the diff with your original request to flag changes outside it.
+Malveon helps you verify AI-generated code before you merge. Local checks flag broken imports, new type errors, and deleted tests. Built-in AI review compares the diff with your original request and project rules to flag unrequested changes and unfinished work.
 
 ![malveon finds an import of a file that doesn't exist and an extra delete-teams route nobody asked for, in Antigravity](docs/demo.gif)
 
@@ -89,7 +89,7 @@ malveon update     get the newest version
 
 `malveon ui` opens a page on your own computer (127.0.0.1 only, a new token each launch) with your run history, fix prompts you can copy, and your AI key setup. Press Ctrl+C to stop it. Plain `malveon` also takes `--plan FILE` to check a plan and `--since REF` to check recent commits. `malveon help <command>` explains one command, and `malveon help languages` shows which languages and frameworks it reads.
 
-## The optional AI reviewer
+## Built-in AI review against your original request
 
 After a task that changes code, the reviewer compares the change with your requests in this session and your written rules (`AGENTS.md`, `CLAUDE.md`, `.malveon/policies.json`). It shows at most three findings, and each one must quote the changed lines.
 
