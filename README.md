@@ -140,7 +140,7 @@ The first time you run Malveon at a terminal after installing (the Mac, Linux an
 
 ## Plugins for Claude Code, Codex and Cursor
 
-A plugin gives your AI Malveon's tools (`malveon_check`, `malveon_scan` and the rest) and tells it to run Malveon before it says a task is done. It needs Node.js. It runs `npx malveon@0.6.2 mcp`, which downloads the signed program the first time.
+A plugin gives your AI Malveon's tools (`malveon_check`, `malveon_scan` and the rest) and tells it to run Malveon before it says a task is done. It needs Node.js. It runs `npx malveon@0.7.2 mcp`, which downloads the signed program the first time.
 
 ```
 /plugin marketplace add LadsonDavid/Malveon        # Claude Code
